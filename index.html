@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RizkySmart</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #000;
+    font-family: Arial, sans-serif;
+    color: #fff;
+  }
+
+  header {
+    text-align: center;
+    padding: 18px 0;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    background: #111;
+    border-bottom: 1px solid #222;
+  }
+
+  /* PAGE ANIMATION FIX */
+  .page {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(20px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    padding: 20px;
+  }
+
+  .active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  .card {
+    background: #111;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #222;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+
+  button:active { opacity: 0.7; }
+
+  .centerText {
+    text-align: center;
+    margin-top: 40px;
+    color: #aaa;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: none;
+  }
+</style>
+</head>
+
+<body>
+
+<header>RizkySmart</header>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="card">
+    <h3>Jasa Joki Tugas</h3>
+    <button onclick="openPage('joki')">Lihat</button>
+  </div>
+
+  <div class="card">
+    <h3>Video Pembelajaran</h3>
+    <button onclick="openPage('video')">Lihat</button>
+  </div>
+</section>
+
+<!-- JOKI PAGE -->
+<section id="joki" class="page">
+  <h2>Joki Tugas</h2>
+  <p class="centerText">Tidak tersedia joki saat ini</p>
+  <button onclick="openPage('home')">Kembali</button>
+</section>
+
+<!-- VIDEO PAGE -->
+<section id="video" class="page">
+  <h2>Video Pembelajaran</h2>
+  <p class="centerText">Video belum tersedia saat ini</p>
+  <button onclick="openPage('home')">Kembali</button>
+</section>
+
+<!-- FORM PAGE -->
+<section id="form" class="page">
+  <h2>Formulir Pembelian</h2>
+  <input placeholder="Nama" />
+  <input placeholder="Nomor Telepon" />
+  <input placeholder="Kelas" />
+  <button>Kirim</button>
+  <button onclick="openPage('home')" style="background:#444;margin-top:20px;">Kembali</button>
+</section>
+
+<script>
+function openPage(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  setTimeout(() => {
+    document.getElementById(id).classList.add('active');
+  }, 10);
+}
+</script>
+
+</body>
+</html>
